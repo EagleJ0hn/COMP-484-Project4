@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>CSUN Map Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <div id="container">
+        <!--instructions, stats, questions-->
+        <div id="panel">
+            <h1>Map Quiz. Please double click on the map location of:</h1>
+            <!--Timer and best score-->
+            <div id="stats">
+                <span>Time: <strong id="timer">0.0</strong>s</span>
+                <span>Best: <strong id="high_score">--</strong></span>
+            </div>
+            <!--Questions and answers are added here-->
+            <div id="log"></div>
+            <!-- Final score is shown at the end-->
+            <div id="final"></div>
+            <!-- restart button -->
+            <button id="restart" type="button">Play Again</button>
+        </div>
+        <!--Map-->
+        <div id="map"></div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <!--Google maps API-->
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAvaRHWtTUHy3rnnPRCR3ZAi1L_utT21yE&callback=initMap">
+        </script>
+</body>
+
+</html>

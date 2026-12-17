@@ -1,0 +1,267 @@
+:root {
+    --csun-red: #d22030;
+    --csun-red-dark: #a8141f;
+    --csun-black: #000000;
+    --csun-white: #ffffff;
+    --grey-dark: #3a3a3a;
+    --grey-medium: #808285;
+    --grey-light: #e6e7e8;
+    --grey-bg: #f4f4f4;
+
+    --correct: #2e7d32;
+    --correct-bg: #e8f3e9;
+    --wrong: var(--csun-red);
+    --wrong-bg: #fbe9eb;
+}
+
+
+body {
+    margin: 0;
+    padding: 32px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: var(--grey-bg);
+    color: var(--csun-black);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+
+#container {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+
+#panel {
+    width: 340px;
+    background: var(--csun-white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    padding-bottom: 22px;
+}
+
+
+h1 {
+    margin: 0 0 16px;
+    padding: 18px 22px;
+    background: var(--csun-black);
+    color: var(--csun-white);
+    border-bottom: 5px solid var(--csun-red);
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+
+#stats,
+#log,
+#final,
+#restart {
+    margin-left: 22px;
+    margin-right: 22px;
+}
+
+
+#stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+#stats span {
+    flex: 1;
+    background: var(--grey-light);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--grey-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+
+#stats strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 18px;
+    color: var(--csun-red);
+    text-transform: none;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+
+#log {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+
+.question {
+    background: var(--grey-dark);
+    color: var(--csun-white);
+    border-left: 5px solid var(--csun-red);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: slide-in 0.25s ease-out;
+}
+
+.correct,
+.wrong {
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    animation: slide-in 0.25s ease-out;
+}
+
+.correct {
+    color: var(--correct);
+    background: var(--correct-bg);
+}
+
+.wrong {
+    color: var(--wrong);
+    background: var(--wrong-bg);
+}
+
+.correct::before {
+    content: "✓  ";
+}
+
+.wrong::before {
+    content: "✗  ";
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+#final:empty {
+    display: none;
+}
+
+#final {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 10px;
+    background: var(--csun-red);
+    color: var(--csun-white);
+    text-align: center;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    animation: slide-in 0.3s ease-out;
+}
+
+
+#final small {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #ffe3e6;
+}
+
+
+#restart {
+    display: none;
+    width: calc(100% - 44px);
+    margin-top: 14px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--csun-black);
+    color: var(--csun-white);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+#restart:hover {
+    background: var(--csun-red);
+}
+
+#restart:active {
+    transform: scale(0.98);
+}
+
+
+#map {
+    width: 640px;
+    height: 600px;
+    background: var(--grey-light);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 3px solid var(--csun-black);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    cursor: crosshair;
+}
+
+
+.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-8px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(8px);
+    }
+}
+
+
+.pulse {
+    animation: pulse 0.4s;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+@media (max-width: 1060px) {
+    #container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #panel {
+        width: 646px;
+    }
+}
