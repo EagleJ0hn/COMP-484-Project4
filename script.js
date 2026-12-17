@@ -8,7 +8,7 @@ let start_time = null;
 let timer_interval = null;
 let hover_areas = [];
 
-// Settings
+// Settings used to find the location of each building
 const csun_center = { lat: 34.2396, lng: -118.5284 };
 const zoom_level = 17;
 const dev_mode = false;
